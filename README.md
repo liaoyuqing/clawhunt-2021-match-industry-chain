@@ -31,10 +31,17 @@ persistence, weight administration UI, and any other factor.
 | 3 | 0.6 | different tracks, no chain relation, same national industry broad class | `same_broad_class` |
 | 4 | 0.3 | different tracks, no chain relation, same national industry section | `same_section` |
 | - | 0.0 | nothing shared | `no_hit` |
-| - | 0.5 | at least one side has no track, chain stage and industry code at all | `neutral_missing_industry` |
+| - | 0.5 | no dimension is comparable: for each of track, chain stage and industry code at least one side lacks it | `neutral_missing_industry` |
 
-The highest matching level wins. The neutral branch returns `reason = null` on
-purpose: no explanation is produced for a comparison that could not be made.
+The highest matching level wins. Three dimensions can be compared: the customer
+track, the chain stage and the national industry code. A dimension is
+comparable only when both members carry it. When at least one dimension is
+comparable the factor scores on the normal scale, even if nothing matches and
+the result is a plain 0.0 with a reason. Only when no dimension is comparable at
+all does the neutral branch fire, and it returns `reason = null` on purpose: no
+explanation is produced for a comparison that could not be made. The neutral
+evidence names the side that lacks data (`missing_member_id`) and lists the
+missing dimensions per side (`missing_fields_a`, `missing_fields_b`).
 
 Each scored result carries evidence: the matched track code or industry code,
 the resolved chain path (`upstream_member_id`, `downstream_member_id`,
@@ -135,7 +142,7 @@ Test files map to the acceptance criteria:
 | `tests/test_ac1_rule_levels.py` | 7 | each of the four levels scores its configured value, highest wins |
 | `tests/test_ac2_chain_direction.py` | 8 | relation recognised from both argument orders, evidence names upstream |
 | `tests/test_ac3_csv_import_errors.py` | 7 | unknown code, self loop, blank, duplicate, all with line numbers |
-| `tests/test_ac4_missing_industry.py` | 7 | neutral 0.5 and empty reason when industry data is missing |
+| `tests/test_ac4_missing_industry.py` | 13 | neutral 0.5 only when no dimension is comparable, no degradation of 1.0/0.8/0.6/0.0 when one dimension is comparable |
 | `tests/test_chain_relation_model.py` | 6 | schema columns, uuid key, check constraints, soft delete, tenant scope |
 | `tests/test_api_surface.py` | 6 | FastAPI endpoints including per line import errors |
 | `tests/test_importer_cli.py` | 4 | CLI exit codes, stderr line numbers, JSON output, dry run |

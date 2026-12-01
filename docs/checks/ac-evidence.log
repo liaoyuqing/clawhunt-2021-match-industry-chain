@@ -1,5 +1,5 @@
 # 验收标准证据表 (ac-evidence.log)
-# 生成: 2026-12-01，命令 python -m pytest -v，结果 52 passed / 5 skipped（跳过的是未设置 DATABASE_URL 时才跳过的 PostgreSQL 用例），退出码 0
+# 生成: 2026-12-01，命令 python -m pytest -v，结果 63 collected / 58 passed / 5 skipped（跳过的是未设置 DATABASE_URL 时才跳过的 PostgreSQL 用例），退出码 0
 # 完整执行输出见 pytest.log、pg16-run.log、clean-run.log
 
 | AC编号 | 状态项 | 期望值 | 实测值 | 证据文件 |
@@ -28,11 +28,18 @@
 | AC4 | 双向对称（缺数据方在 B 侧） | 0.5，missing_member_id=M-EMPTY | 0.5，missing_member_id=M-EMPTY | tests/test_ac4_missing_industry.py::test_missing_data_on_side_b_is_symmetric |
 | AC4 | 不生成理由 | reason 为 None | dataclass 与 to_dict 中 reason 均为 None | tests/test_ac4_missing_industry.py::test_neutral_result_has_no_reason_text_anywhere |
 | AC4 | 有链关系也保持中性 | 0.5，reason 为 None | 0.5，reason 为 None | tests/test_ac4_missing_industry.py::test_neutral_beats_a_real_chain_relation |
+| AC4 | 只填赛道对只填行业编码（无可比维度） | 0.5 / neutral_missing_industry / reason 为 None | 0.5 / neutral_missing_industry / reason 为 None / comparable_dimensions=[] | tests/test_ac4_missing_industry.py::test_only_tracks_against_only_industry_code_is_neutral |
+| AC4 | 缺失维度按两侧分别列出 | missing_fields_a=[industry_code, chain_node]，missing_fields_b=[tracks, chain_node] | 两项实际值一致 | tests/test_ac4_missing_industry.py::test_only_tracks_against_only_industry_code_is_neutral |
+| AC4 | 只填环节对只填赛道（无可比维度） | 0.5 / reason 为 None | 0.5 / reason 为 None / comparable_dimensions=[] | tests/test_ac4_missing_industry.py::test_only_chain_node_against_only_track_is_neutral |
+| AC4 | 仅国标行业可比时不退化为中性 | 0.6 / same_broad_class | 0.6 / comparable_dimensions=[industry_code] / reason 非空 | tests/test_ac4_missing_industry.py::test_one_comparable_dimension_keeps_the_normal_scale |
+| AC4 | 仅赛道可比时不退化为中性 | 1.0 / same_track | 1.0 / comparable_dimensions=[tracks] | tests/test_ac4_missing_industry.py::test_shared_track_without_industry_data_still_scores_1_0 |
+| AC4 | 仅产业链环节可比时不退化为中性 | 0.8 / chain_relation / upstream_member_id=M-UP | 0.8 / chain_relation / upstream_member_id=M-UP | tests/test_ac4_missing_industry.py::test_chain_relation_without_national_industry_data_still_scores_0_8 |
+| AC4 | 维度可比但无交集仍给理由 | 0.0 / no_hit / reason 非空 | 0.0 / no_hit / reason 非空 / comparable_dimensions=[tracks] | tests/test_ac4_missing_industry.py::test_comparable_but_unmatched_pair_keeps_the_no_hit_reason |
 | AC4 | 中性分值取契约值 | neutral_score=0.5 | 0.5 | tests/test_ac4_missing_industry.py::test_neutral_score_matches_the_configured_default |
 | AC4 | HTTP 层返回 null | score=0.5，reason=null | 0.5，reason=null | tests/test_api_surface.py::test_score_endpoint_returns_null_reason_when_data_is_missing |
-| AC1-AC4 | PostgreSQL 16 上同样成立 | 57 passed | 57 passed in 9.70s | docs/checks/pg16-run.log |
-| AC1-AC4 | 全新环境可复现 | 52 passed / 5 skipped | 52 passed / 5 skipped，退出码 0 | docs/checks/clean-run.log |
+| AC1-AC4 | PostgreSQL 16 上同样成立 | 63 passed | 63 passed（含 5 个 PostgreSQL 专属用例）| docs/checks/pg16-run.log |
+| AC1-AC4 | 全新环境可复现 | 58 passed / 5 skipped | 58 passed / 5 skipped / 63 collected，退出码 0 | docs/checks/clean-run.log |
 
-结论: 4 条验收标准全部有对应自动化用例且实测通过（AC1 7 例、AC2 8 例、AC3 7 例、AC4 7 例，另有模型/API/CLI/证据字段 22 例）。
+结论: 4 条验收标准全部有对应自动化用例且实测通过（AC1 7 例、AC2 8 例、AC3 7 例、AC4 13 例，另有模型/API/CLI/证据字段 23 例；SQLite 口径 63 collected / 58 passed / 5 skipped，PostgreSQL 16 口径 63 passed）。
 
 注: 上表 AC2 第 3 行括号内的路径文本为省略写法，完整字符串见 tests/test_ac2_chain_direction.py::test_evidence_reason_names_the_upstream_party 的断言。

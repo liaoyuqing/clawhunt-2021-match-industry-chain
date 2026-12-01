@@ -7,8 +7,12 @@ Four scored levels, highest wins:
   0.6  different tracks, no chain relation, same national industry broad class
   0.3  different tracks, no chain relation, same national industry section
 
-When either side has no industry data at all the factor returns the neutral
-0.5 and deliberately produces no reason text.
+The neutral 0.5 is reserved for a comparison that cannot be made at all: when
+every one of the three dimensions (customer track, national industry code,
+chain node) is missing on at least one side, no dimension is comparable. In
+that case the factor returns 0.5 and deliberately produces no reason text. As
+soon as one dimension is comparable on both sides the factor scores normally,
+even when nothing matches and the result is a plain 0.0.
 """
 
 from __future__ import annotations
@@ -110,7 +114,10 @@ def score_industry_chain(
 
     missing_a = _missing_fields(a)
     missing_b = _missing_fields(b)
-    if missing_a or missing_b:
+    comparable = _comparable_dimensions(a, b)
+    if not comparable:
+        # No dimension can be compared on both sides, so any score would be a
+        # guess: return the neutral 0.5 and emit no reason text at all.
         return FactorResult(
             factor=FACTOR_NAME,
             score=config.neutral_score,
@@ -118,8 +125,11 @@ def score_industry_chain(
             reason=None,
             evidence={
                 "neutral": True,
-                "missing_member_id": a.member_id if missing_a else b.member_id,
-                "missing_fields": missing_a or missing_b,
+                "comparable_dimensions": [],
+                "missing_member_id": _worse_side(a, b, missing_a, missing_b),
+                "missing_fields": _union_dimensions(missing_a, missing_b),
+                "missing_fields_a": missing_a,
+                "missing_fields_b": missing_b,
                 "members": [_profile_evidence(a), _profile_evidence(b)],
             },
         )
@@ -184,6 +194,7 @@ def score_industry_chain(
                 "industry_b": b.industry_code,
                 "chain_node_a": a.chain_node,
                 "chain_node_b": b.chain_node,
+                "comparable_dimensions": comparable,
                 "sources": [a.track_source, a.chain_source, a.industry_source],
                 "updated_at": _updated_pair(a, b),
             },
@@ -193,6 +204,7 @@ def score_industry_chain(
     best = hits[0]
     evidence = dict(best["evidence"])
     evidence["members"] = [_profile_evidence(a), _profile_evidence(b)]
+    evidence["comparable_dimensions"] = comparable
     evidence["all_hits"] = [
         {"level": h["level"], "score": h["score"]} for h in hits
     ]
@@ -283,10 +295,47 @@ def _as_profile(value: IndustryProfile | Mapping[str, object]) -> IndustryProfil
     return IndustryProfile.from_mapping(value)
 
 
+DIMENSIONS = ("tracks", "industry_code", "chain_node")
+
+
 def _missing_fields(profile: IndustryProfile) -> list[str]:
-    if profile.has_tracks or profile.has_industry_code or profile.has_chain_node:
-        return []
-    return ["tracks", "industry_code", "chain_node"]
+    """Dimensions this member cannot contribute, in a fixed order."""
+    missing: list[str] = []
+    if not profile.has_tracks:
+        missing.append("tracks")
+    if not profile.has_industry_code:
+        missing.append("industry_code")
+    if not profile.has_chain_node:
+        missing.append("chain_node")
+    return missing
+
+
+def _comparable_dimensions(
+    a: IndustryProfile, b: IndustryProfile
+) -> list[str]:
+    """Dimensions present on both sides; only these can produce a verdict."""
+    dimensions: list[str] = []
+    if a.has_tracks and b.has_tracks:
+        dimensions.append("tracks")
+    if a.has_industry_code and b.has_industry_code:
+        dimensions.append("industry_code")
+    if a.has_chain_node and b.has_chain_node:
+        dimensions.append("chain_node")
+    return dimensions
+
+
+def _union_dimensions(missing_a: list[str], missing_b: list[str]) -> list[str]:
+    return [d for d in DIMENSIONS if d in missing_a or d in missing_b]
+
+
+def _worse_side(
+    a: IndustryProfile,
+    b: IndustryProfile,
+    missing_a: list[str],
+    missing_b: list[str],
+) -> str:
+    """Name the member with less usable data; ties resolve to the first one."""
+    return a.member_id if len(missing_a) >= len(missing_b) else b.member_id
 
 
 def _profile_evidence(profile: IndustryProfile) -> dict[str, Any]:
