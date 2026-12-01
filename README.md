@@ -17,7 +17,7 @@ In scope:
 - `industry_chain/importer.py` + `industry_chain/cli.py` — CSV import with line numbers
 - `industry_chain/catalog.py`, `profiles.py`, `integrations.py` — S2-TAX / S2-CRM adapters
 - `data/chain_relation_sample_20.csv` — 20 fictional smart hardware relations
-- `tests/` — 52 tests, one file per acceptance criterion plus schema, HTTP and CLI
+- `tests/` — 63 tests, one file per acceptance criterion plus schema, HTTP and CLI; 58 of them run on the default SQLite setup, the remaining 5 exercise PostgreSQL specifics and are skipped unless `DATABASE_URL` points at PostgreSQL 16
 
 Out of scope: the match engine itself, the S2-TAX and S2-CRM services, scoring
 persistence, weight administration UI, and any other factor.
