@@ -41,6 +41,14 @@ the resolved chain path (`upstream_member_id`, `downstream_member_id`,
 `upstream_node`, `downstream_node`, `path`, `path_text`, `hops`), the source
 field names, and the `updated_at` timestamp of both members.
 
+### 上下游是否只算一跳
+
+不算只一跳，多跳也算。产业链关系按有向图传递：因子在两个方向上各做一次
+广度优先搜索，默认最多 `max_chain_hops` 跳（默认 6，可通过 `FactorConfig`
+覆盖）。直接相邻的一跳边与隔几个环节的多跳路径同样计 0.8，区别只体现在证据里：
+`path` 给出完整环节序列，`hops` 给出跳数，验收方据此可判断两个会员相隔几层。
+把 `max_chain_hops` 调大可以放宽搜索深度，调成 1 就退化为只认直接相邻的一跳边。
+
 ## 快速开始
 
     python -m venv .venv

@@ -1,9 +1,10 @@
 # PostgreSQL 16 verification log
-# run on 2026-12-01 against the project PostgreSQL 16 instance; credentials come from the environment only
-# server: PostgreSQL 16.16 on x86_64-pc-linux-gnu
+# run on 2026-12-01 against the project PostgreSQL 16 instance
+# the connection string comes from DATABASE_URL at runtime and is never stored in the repository
+# local absolute paths are shown as <repo> and <work>
 
 $ python -m alembic upgrade head
-exit=0   (alembic log level is WARN, so a clean run prints nothing)
+exit=0
 
 $ python pg_schema_report.py   # inspect what the migration created
 server   : PostgreSQL 16.16 on x86_64-pc-linux-gnu
@@ -12,27 +13,29 @@ columns  : id:uuid, org_id:uuid, site_id:uuid, created_by:uuid, upstream_node:ch
 checks   : ck_chain_relation_no_self_loop, ck_chain_relation_nodes_not_blank
 indexes  : chain_relation_pkey, ix_chain_relation_org_id, ix_chain_relation_site_id, ux_chain_relation_edge
 report   : OK
+EXIT=0
 
 $ python -m alembic downgrade base   # reversibility
-EXIT=0
+exit=0
 
 $ python pg_schema_report.py   # after downgrade
 server   : PostgreSQL 16.16 on x86_64-pc-linux-gnu
 table    : chain_relation exists = False
 report   : OK
+EXIT=0
 
 $ python -m alembic upgrade head
-EXIT=0
+exit=0
 
-$ python -m pytest             # DATABASE_URL points at PostgreSQL 16, so the postgres tests run too
+$ python -m pytest   # DATABASE_URL points at PostgreSQL 16, so the postgres tests run too
 .........................................................                [100%]
-57 passed in 9.70s
-
+57 passed in 6.12s
 EXIT=0
 
-$ python pg_cleanup.py         # drop the verification tables from the shared cluster
-remaining tables: ['academy_sessions', 'ai_review_queue', 'alembic_version', 'artifacts', 'audit_logs', 'kb_chunks', 'kb_documents', 'kb_spaces', 'learning_records', 'members', 'orgs', 'profile_sync_jobs', 'sites']
+$ python pg_cleanup.py   # drop the verification artefacts from the shared cluster
+remaining tables: ['ai_review_queue', 'alembic_version', 'artifacts', 'kb_chunks', 'kb_documents', 'kb_spaces']
 cleanup: OK
+EXIT=0
 
 Result: the migration applies and reverses on PostgreSQL 16.16 and the full suite passes there
 (57 tests: 52 portable plus 5 PostgreSQL specific).

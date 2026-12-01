@@ -1,70 +1,70 @@
 # clean room run: fresh copy of the repository, fresh virtual environment
-# date: 2026-12-01 10:23:30
+# date: 2026-12-01 11:14:12
 
 $ robocopy <repo> <clean-run> /E (no .git, no venv, no caches)
-copied files: 37
+copied files: 38
 
 $ python -m venv .venv
 created: Python 3.11.9
 
 $ .venv\Scripts\python -m pip install -r requirements.txt
-Collecting fastapi==0.115.6 (from -r E:\AI接单\Clawhunt\delivery\work\2021\clean-run\requirements.txt (line 1))
+Collecting fastapi==0.115.6 (from -r <clean-run>\requirements.txt (line 1))
   Using cached fastapi-0.115.6-py3-none-any.whl.metadata (27 kB)
-Collecting uvicorn==0.32.1 (from -r E:\AI接单\Clawhunt\delivery\work\2021\clean-run\requirements.txt (line 2))
+Collecting uvicorn==0.32.1 (from -r <clean-run>\requirements.txt (line 2))
   Using cached uvicorn-0.32.1-py3-none-any.whl.metadata (6.6 kB)
-Collecting sqlalchemy==2.0.36 (from -r E:\AI接单\Clawhunt\delivery\work\2021\clean-run\requirements.txt (line 3))
+Collecting sqlalchemy==2.0.36 (from -r <clean-run>\requirements.txt (line 3))
   Using cached SQLAlchemy-2.0.36-cp311-cp311-win_amd64.whl.metadata (9.9 kB)
-Collecting alembic==1.13.3 (from -r E:\AI接单\Clawhunt\delivery\work\2021\clean-run\requirements.txt (line 4))
+Collecting alembic==1.13.3 (from -r <clean-run>\requirements.txt (line 4))
   Using cached alembic-1.13.3-py3-none-any.whl.metadata (7.4 kB)
-Collecting psycopg==3.2.3 (from psycopg[binary]==3.2.3->-r E:\AI接单\Clawhunt\delivery\work\2021\clean-run\requirements.txt (line 5))
+Collecting psycopg==3.2.3 (from psycopg[binary]==3.2.3->-r <clean-run>\requirements.txt (line 5))
   Using cached psycopg-3.2.3-py3-none-any.whl.metadata (4.3 kB)
-Collecting pytest==8.3.4 (from -r E:\AI接单\Clawhunt\delivery\work\2021\clean-run\requirements.txt (line 6))
+Collecting pytest==8.3.4 (from -r <clean-run>\requirements.txt (line 6))
   Using cached pytest-8.3.4-py3-none-any.whl.metadata (7.5 kB)
-Collecting httpx==0.27.2 (from -r E:\AI接单\Clawhunt\delivery\work\2021\clean-run\requirements.txt (line 7))
+Collecting httpx==0.27.2 (from -r <clean-run>\requirements.txt (line 7))
   Using cached httpx-0.27.2-py3-none-any.whl.metadata (7.1 kB)
-Collecting starlette<0.42.0,>=0.40.0 (from fastapi==0.115.6->-r E:\AI接单\Clawhunt\delivery\work\2021\clean-run\requirements.txt (line 1))
+Collecting starlette<0.42.0,>=0.40.0 (from fastapi==0.115.6->-r <clean-run>\requirements.txt (line 1))
   Using cached starlette-0.41.3-py3-none-any.whl.metadata (6.0 kB)
-Collecting pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4 (from fastapi==0.115.6->-r E:\AI接单\Clawhunt\delivery\work\2021\clean-run\requirements.txt (line 1))
+Collecting pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4 (from fastapi==0.115.6->-r <clean-run>\requirements.txt (line 1))
   Using cached pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
-Collecting typing-extensions>=4.8.0 (from fastapi==0.115.6->-r E:\AI接单\Clawhunt\delivery\work\2021\clean-run\requirements.txt (line 1))
+Collecting typing-extensions>=4.8.0 (from fastapi==0.115.6->-r <clean-run>\requirements.txt (line 1))
   Using cached typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
-Collecting click>=7.0 (from uvicorn==0.32.1->-r E:\AI接单\Clawhunt\delivery\work\2021\clean-run\requirements.txt (line 2))
+Collecting click>=7.0 (from uvicorn==0.32.1->-r <clean-run>\requirements.txt (line 2))
   Using cached click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
-Collecting h11>=0.8 (from uvicorn==0.32.1->-r E:\AI接单\Clawhunt\delivery\work\2021\clean-run\requirements.txt (line 2))
+Collecting h11>=0.8 (from uvicorn==0.32.1->-r <clean-run>\requirements.txt (line 2))
   Using cached h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
-Collecting greenlet!=0.4.17 (from sqlalchemy==2.0.36->-r E:\AI接单\Clawhunt\delivery\work\2021\clean-run\requirements.txt (line 3))
+Collecting greenlet!=0.4.17 (from sqlalchemy==2.0.36->-r <clean-run>\requirements.txt (line 3))
   Using cached greenlet-3.5.6-cp311-cp311-win_amd64.whl.metadata (3.9 kB)
-Collecting Mako (from alembic==1.13.3->-r E:\AI接单\Clawhunt\delivery\work\2021\clean-run\requirements.txt (line 4))
+Collecting Mako (from alembic==1.13.3->-r <clean-run>\requirements.txt (line 4))
   Using cached mako-1.4.3-py3-none-any.whl.metadata (2.9 kB)
-Collecting tzdata (from psycopg==3.2.3->psycopg[binary]==3.2.3->-r E:\AI接单\Clawhunt\delivery\work\2021\clean-run\requirements.txt (line 5))
+Collecting tzdata (from psycopg==3.2.3->psycopg[binary]==3.2.3->-r <clean-run>\requirements.txt (line 5))
   Using cached tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
-Collecting colorama (from pytest==8.3.4->-r E:\AI接单\Clawhunt\delivery\work\2021\clean-run\requirements.txt (line 6))
+Collecting colorama (from pytest==8.3.4->-r <clean-run>\requirements.txt (line 6))
   Using cached colorama-0.4.6-py2.py3-none-any.whl.metadata (17 kB)
-Collecting iniconfig (from pytest==8.3.4->-r E:\AI接单\Clawhunt\delivery\work\2021\clean-run\requirements.txt (line 6))
+Collecting iniconfig (from pytest==8.3.4->-r <clean-run>\requirements.txt (line 6))
   Using cached iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
-Collecting packaging (from pytest==8.3.4->-r E:\AI接单\Clawhunt\delivery\work\2021\clean-run\requirements.txt (line 6))
+Collecting packaging (from pytest==8.3.4->-r <clean-run>\requirements.txt (line 6))
   Using cached packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
-Collecting pluggy<2,>=1.5 (from pytest==8.3.4->-r E:\AI接单\Clawhunt\delivery\work\2021\clean-run\requirements.txt (line 6))
+Collecting pluggy<2,>=1.5 (from pytest==8.3.4->-r <clean-run>\requirements.txt (line 6))
   Using cached pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
-Collecting anyio (from httpx==0.27.2->-r E:\AI接单\Clawhunt\delivery\work\2021\clean-run\requirements.txt (line 7))
+Collecting anyio (from httpx==0.27.2->-r <clean-run>\requirements.txt (line 7))
   Using cached anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
-Collecting certifi (from httpx==0.27.2->-r E:\AI接单\Clawhunt\delivery\work\2021\clean-run\requirements.txt (line 7))
+Collecting certifi (from httpx==0.27.2->-r <clean-run>\requirements.txt (line 7))
   Using cached certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
-Collecting httpcore==1.* (from httpx==0.27.2->-r E:\AI接单\Clawhunt\delivery\work\2021\clean-run\requirements.txt (line 7))
+Collecting httpcore==1.* (from httpx==0.27.2->-r <clean-run>\requirements.txt (line 7))
   Using cached httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
-Collecting idna (from httpx==0.27.2->-r E:\AI接单\Clawhunt\delivery\work\2021\clean-run\requirements.txt (line 7))
+Collecting idna (from httpx==0.27.2->-r <clean-run>\requirements.txt (line 7))
   Using cached idna-3.20-py3-none-any.whl.metadata (7.2 kB)
-Collecting sniffio (from httpx==0.27.2->-r E:\AI接单\Clawhunt\delivery\work\2021\clean-run\requirements.txt (line 7))
+Collecting sniffio (from httpx==0.27.2->-r <clean-run>\requirements.txt (line 7))
   Using cached sniffio-1.3.1-py3-none-any.whl.metadata (3.9 kB)
-Collecting psycopg-binary==3.2.3 (from psycopg[binary]==3.2.3->-r E:\AI接单\Clawhunt\delivery\work\2021\clean-run\requirements.txt (line 5))
+Collecting psycopg-binary==3.2.3 (from psycopg[binary]==3.2.3->-r <clean-run>\requirements.txt (line 5))
   Using cached psycopg_binary-3.2.3-cp311-cp311-win_amd64.whl.metadata (2.9 kB)
-Collecting annotated-types>=0.6.0 (from pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4->fastapi==0.115.6->-r E:\AI接单\Clawhunt\delivery\work\2021\clean-run\requirements.txt (line 1))
+Collecting annotated-types>=0.6.0 (from pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4->fastapi==0.115.6->-r <clean-run>\requirements.txt (line 1))
   Using cached annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
-Collecting pydantic-core==2.50.5 (from pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4->fastapi==0.115.6->-r E:\AI接单\Clawhunt\delivery\work\2021\clean-run\requirements.txt (line 1))
+Collecting pydantic-core==2.50.5 (from pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4->fastapi==0.115.6->-r <clean-run>\requirements.txt (line 1))
   Using cached pydantic_core-2.50.5-cp311-cp311-win_amd64.whl.metadata (6.7 kB)
-Collecting typing-inspection>=0.4.4 (from pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4->fastapi==0.115.6->-r E:\AI接单\Clawhunt\delivery\work\2021\clean-run\requirements.txt (line 1))
+Collecting typing-inspection>=0.4.4 (from pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4->fastapi==0.115.6->-r <clean-run>\requirements.txt (line 1))
   Using cached typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
-Collecting MarkupSafe>=2.0 (from Mako->alembic==1.13.3->-r E:\AI接单\Clawhunt\delivery\work\2021\clean-run\requirements.txt (line 4))
+Collecting MarkupSafe>=2.0 (from Mako->alembic==1.13.3->-r <clean-run>\requirements.txt (line 4))
   Using cached markupsafe-3.0.4-cp311-cp311-win_amd64.whl.metadata (2.8 kB)
 Using cached fastapi-0.115.6-py3-none-any.whl (94 kB)
 Using cached uvicorn-0.32.1-py3-none-any.whl (63 kB)
@@ -98,12 +98,12 @@ Using cached typing_inspection-0.4.5-py3-none-any.whl (14 kB)
 Installing collected packages: tzdata, typing-extensions, sniffio, psycopg-binary, pluggy, packaging, MarkupSafe, iniconfig, idna, h11, greenlet, colorama, click, certifi, annotated-types, uvicorn, typing-inspection, sqlalchemy, pytest, pydantic-core, psycopg, Mako, httpcore, anyio, starlette, pydantic, httpx, alembic, fastapi
 Successfully installed Mako-1.4.3 MarkupSafe-3.0.4 alembic-1.13.3 annotated-types-0.8.0 anyio-4.16.0 certifi-2026.11.20 click-8.5.1 colorama-0.4.6 fastapi-0.115.6 greenlet-3.5.6 h11-0.16.0 httpcore-1.0.9 httpx-0.27.2 idna-3.20 iniconfig-2.3.1 packaging-26.4 pluggy-1.7.0 psycopg-3.2.3 psycopg-binary-3.2.3 pydantic-2.14.4 pydantic-core-2.50.5 pytest-8.3.4 sniffio-1.3.1 sqlalchemy-2.0.36 starlette-0.41.3 typing-extensions-4.16.0 typing-inspection-0.4.5 tzdata-2026.6 uvicorn-0.32.1
 pip exit=0
-installed: pip 24.0 from E:\AI接单\Clawhunt\delivery\work\2021\clean-run\.venv\Lib\site-packages\pip (python 3.11)
+installed: pip 24.0 from <clean-run>\.venv\Lib\site-packages\pip (python 3.11)
 
 $ .venv\Scripts\python -m pytest -v
 ============================= test session starts =============================
 platform win32 -- Python 3.11.9, pytest-8.3.4, pluggy-1.7.0
-rootdir: E:\AI接单\Clawhunt\delivery\work\2021\clean-run
+rootdir: <clean-run>
 configfile: pytest.ini
 testpaths: tests
 plugins: anyio-4.16.0
@@ -119,6 +119,6 @@ tests\test_evidence_contract.py .......                                  [ 84%]
 tests\test_importer_cli.py ....                                          [ 91%]
 tests\test_postgres_schema.py sssss                                      [100%]
 
-======================== 52 passed, 5 skipped in 2.21s ========================
+======================== 52 passed, 5 skipped in 2.09s ========================
 
 EXIT_CODE=0
