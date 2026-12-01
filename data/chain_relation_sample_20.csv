@@ -1,0 +1,21 @@
+upstream_node,downstream_node,note
+CHN-RAW-MATERIAL,CHN-IC-WAFER,wafer substrate supply
+CHN-CHIP-IP,CHN-IC-DESIGN,ip core licensing
+CHN-EDA,CHN-IC-DESIGN,design tooling
+CHN-IC-DESIGN,CHN-IC-WAFER,tape out
+CHN-IC-WAFER,CHN-IC-PACKAGE,die delivery
+CHN-IC-PACKAGE,CHN-SENSOR,packaged die
+CHN-IC-PACKAGE,CHN-COMPONENT,packaged component
+CHN-SENSOR,CHN-SMT,sensor module
+CHN-COMPONENT,CHN-PCB,component supply
+CHN-COMPONENT,CHN-SMT,component supply
+CHN-PCB,CHN-SMT,bare board
+CHN-STRUCTURE,CHN-ASSEMBLY,housing parts
+CHN-BATTERY,CHN-ASSEMBLY,battery pack
+CHN-SMT,CHN-ASSEMBLY,populated board
+CHN-FIRMWARE,CHN-ODM,device firmware
+CHN-ODM,CHN-ASSEMBLY,build package
+CHN-ASSEMBLY,CHN-TEST-CERT,unit under test
+CHN-ASSEMBLY,CHN-BRAND,finished goods
+CHN-CLOUD,CHN-APP,device telemetry
+CHN-BRAND,CHN-DISTRIBUTION,channel supply

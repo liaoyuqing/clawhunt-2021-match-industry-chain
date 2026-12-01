@@ -1,0 +1,69 @@
+{
+  "version": "2026.11-stub-1",
+  "source": "S2-CRM stub snapshot for local development",
+  "members": [
+    {
+      "member_id": "M-1001",
+      "tracks": [
+        "TRK-SMART-WEARABLE"
+      ],
+      "chain_node": "CHN-BRAND",
+      "industry_code": "C3971",
+      "updated_at": "2026-11-20T02:10:00Z"
+    },
+    {
+      "member_id": "M-1002",
+      "tracks": [
+        "TRK-SMART-WEARABLE"
+      ],
+      "chain_node": "CHN-DISTRIBUTION",
+      "industry_code": "C3971",
+      "updated_at": "2026-11-20T02:11:00Z"
+    },
+    {
+      "member_id": "M-1003",
+      "tracks": [
+        "TRK-HOME-ENERGY"
+      ],
+      "chain_node": "CHN-BATTERY",
+      "industry_code": "C3899",
+      "updated_at": "2026-11-20T02:12:00Z"
+    },
+    {
+      "member_id": "M-1004",
+      "tracks": [
+        "TRK-INDUSTRIAL-SENSOR"
+      ],
+      "chain_node": "CHN-SENSOR",
+      "industry_code": "C3951",
+      "updated_at": "2026-11-20T02:13:00Z"
+    },
+    {
+      "member_id": "M-1005",
+      "tracks": [
+        "TRK-INDUSTRIAL-SENSOR"
+      ],
+      "chain_node": "CHN-IC-WAFER",
+      "industry_code": "C3961",
+      "updated_at": "2026-11-20T02:14:00Z"
+    },
+    {
+      "member_id": "M-1006",
+      "tracks": [
+        "TRK-EMBEDDED-TOOL"
+      ],
+      "chain_node": "CHN-FIRMWARE",
+      "industry_code": "I6510",
+      "updated_at": "2026-11-20T02:15:00Z"
+    },
+    {
+      "member_id": "M-1007",
+      "tracks": [
+        "TRK-SMART-WEARABLE"
+      ],
+      "chain_node": "CHN-ASSEMBLY",
+      "industry_code": "C3912",
+      "updated_at": "2026-11-20T02:16:00Z"
+    }
+  ]
+}

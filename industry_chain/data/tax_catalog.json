@@ -1,0 +1,305 @@
+{
+  "version": "2026.11-stub-1",
+  "source": "S2-TAX stub snapshot for local development",
+  "chain_nodes": [
+    {
+      "code": "CHN-RAW-MATERIAL",
+      "name": "原材料供应",
+      "stage": "upstream",
+      "updated_at": "2026-11-18T08:00:00Z"
+    },
+    {
+      "code": "CHN-CHIP-IP",
+      "name": "芯片知识产权授权",
+      "stage": "upstream",
+      "updated_at": "2026-11-18T08:00:00Z"
+    },
+    {
+      "code": "CHN-EDA",
+      "name": "电子设计自动化工具",
+      "stage": "upstream",
+      "updated_at": "2026-11-18T08:00:00Z"
+    },
+    {
+      "code": "CHN-IC-DESIGN",
+      "name": "芯片设计",
+      "stage": "upstream",
+      "updated_at": "2026-11-18T08:00:00Z"
+    },
+    {
+      "code": "CHN-IC-WAFER",
+      "name": "晶圆制造",
+      "stage": "upstream",
+      "updated_at": "2026-11-18T08:00:00Z"
+    },
+    {
+      "code": "CHN-IC-PACKAGE",
+      "name": "芯片封装测试",
+      "stage": "upstream",
+      "updated_at": "2026-11-18T08:00:00Z"
+    },
+    {
+      "code": "CHN-SENSOR",
+      "name": "传感器模组",
+      "stage": "upstream",
+      "updated_at": "2026-11-18T08:00:00Z"
+    },
+    {
+      "code": "CHN-COMPONENT",
+      "name": "电子元器件",
+      "stage": "upstream",
+      "updated_at": "2026-11-18T08:00:00Z"
+    },
+    {
+      "code": "CHN-PCB",
+      "name": "电路板制造",
+      "stage": "midstream",
+      "updated_at": "2026-11-18T08:00:00Z"
+    },
+    {
+      "code": "CHN-SMT",
+      "name": "贴片加工",
+      "stage": "midstream",
+      "updated_at": "2026-11-18T08:00:00Z"
+    },
+    {
+      "code": "CHN-STRUCTURE",
+      "name": "结构件与模具",
+      "stage": "midstream",
+      "updated_at": "2026-11-18T08:00:00Z"
+    },
+    {
+      "code": "CHN-BATTERY",
+      "name": "电池模组",
+      "stage": "midstream",
+      "updated_at": "2026-11-18T08:00:00Z"
+    },
+    {
+      "code": "CHN-FIRMWARE",
+      "name": "固件开发",
+      "stage": "midstream",
+      "updated_at": "2026-11-18T08:00:00Z"
+    },
+    {
+      "code": "CHN-ODM",
+      "name": "整机方案设计",
+      "stage": "midstream",
+      "updated_at": "2026-11-18T08:00:00Z"
+    },
+    {
+      "code": "CHN-ASSEMBLY",
+      "name": "整机代工",
+      "stage": "midstream",
+      "updated_at": "2026-11-18T08:00:00Z"
+    },
+    {
+      "code": "CHN-TEST-CERT",
+      "name": "检测认证",
+      "stage": "midstream",
+      "updated_at": "2026-11-18T08:00:00Z"
+    },
+    {
+      "code": "CHN-CLOUD",
+      "name": "设备云平台",
+      "stage": "midstream",
+      "updated_at": "2026-11-18T08:00:00Z"
+    },
+    {
+      "code": "CHN-APP",
+      "name": "配套应用软件",
+      "stage": "downstream",
+      "updated_at": "2026-11-18T08:00:00Z"
+    },
+    {
+      "code": "CHN-BRAND",
+      "name": "品牌整机",
+      "stage": "downstream",
+      "updated_at": "2026-11-18T08:00:00Z"
+    },
+    {
+      "code": "CHN-DISTRIBUTION",
+      "name": "渠道经销",
+      "stage": "downstream",
+      "updated_at": "2026-11-18T08:00:00Z"
+    },
+    {
+      "code": "CHN-LOGISTICS",
+      "name": "仓储物流",
+      "stage": "downstream",
+      "updated_at": "2026-11-18T08:00:00Z"
+    },
+    {
+      "code": "CHN-RETAIL",
+      "name": "零售门店",
+      "stage": "downstream",
+      "updated_at": "2026-11-18T08:00:00Z"
+    },
+    {
+      "code": "CHN-AFTERSALE",
+      "name": "售后服务",
+      "stage": "downstream",
+      "updated_at": "2026-11-18T08:00:00Z"
+    },
+    {
+      "code": "CHN-RECYCLE",
+      "name": "回收拆解",
+      "stage": "downstream",
+      "updated_at": "2026-11-18T08:00:00Z"
+    }
+  ],
+  "industries": [
+    {
+      "code": "C3912",
+      "name": "计算机制造",
+      "broad_class": "39",
+      "broad_class_name": "计算机、通信和其他电子设备制造业",
+      "section": "C",
+      "section_name": "制造业",
+      "updated_at": "2026-11-18T08:00:00Z"
+    },
+    {
+      "code": "C3921",
+      "name": "通信设备制造",
+      "broad_class": "39",
+      "broad_class_name": "计算机、通信和其他电子设备制造业",
+      "section": "C",
+      "section_name": "制造业",
+      "updated_at": "2026-11-18T08:00:00Z"
+    },
+    {
+      "code": "C3931",
+      "name": "广播电视设备制造",
+      "broad_class": "39",
+      "broad_class_name": "计算机、通信和其他电子设备制造业",
+      "section": "C",
+      "section_name": "制造业",
+      "updated_at": "2026-11-18T08:00:00Z"
+    },
+    {
+      "code": "C3951",
+      "name": "电子器件制造",
+      "broad_class": "39",
+      "broad_class_name": "计算机、通信和其他电子设备制造业",
+      "section": "C",
+      "section_name": "制造业",
+      "updated_at": "2026-11-18T08:00:00Z"
+    },
+    {
+      "code": "C3961",
+      "name": "电子元件及电子专用材料制造",
+      "broad_class": "39",
+      "broad_class_name": "计算机、通信和其他电子设备制造业",
+      "section": "C",
+      "section_name": "制造业",
+      "updated_at": "2026-11-18T08:00:00Z"
+    },
+    {
+      "code": "C3971",
+      "name": "智能消费设备制造",
+      "broad_class": "39",
+      "broad_class_name": "计算机、通信和其他电子设备制造业",
+      "section": "C",
+      "section_name": "制造业",
+      "updated_at": "2026-11-18T08:00:00Z"
+    },
+    {
+      "code": "C3512",
+      "name": "工业专用设备制造",
+      "broad_class": "35",
+      "broad_class_name": "专用设备制造业",
+      "section": "C",
+      "section_name": "制造业",
+      "updated_at": "2026-11-18T08:00:00Z"
+    },
+    {
+      "code": "C3525",
+      "name": "电子工业专用设备制造",
+      "broad_class": "35",
+      "broad_class_name": "专用设备制造业",
+      "section": "C",
+      "section_name": "制造业",
+      "updated_at": "2026-11-18T08:00:00Z"
+    },
+    {
+      "code": "C3871",
+      "name": "电机制造",
+      "broad_class": "38",
+      "broad_class_name": "电气机械和器材制造业",
+      "section": "C",
+      "section_name": "制造业",
+      "updated_at": "2026-11-18T08:00:00Z"
+    },
+    {
+      "code": "C3899",
+      "name": "其他电气机械及器材制造",
+      "broad_class": "38",
+      "broad_class_name": "电气机械和器材制造业",
+      "section": "C",
+      "section_name": "制造业",
+      "updated_at": "2026-11-18T08:00:00Z"
+    },
+    {
+      "code": "C4021",
+      "name": "通用仪器仪表制造",
+      "broad_class": "40",
+      "broad_class_name": "仪器仪表制造业",
+      "section": "C",
+      "section_name": "制造业",
+      "updated_at": "2026-11-18T08:00:00Z"
+    },
+    {
+      "code": "C4023",
+      "name": "专用仪器仪表制造",
+      "broad_class": "40",
+      "broad_class_name": "仪器仪表制造业",
+      "section": "C",
+      "section_name": "制造业",
+      "updated_at": "2026-11-18T08:00:00Z"
+    },
+    {
+      "code": "C2651",
+      "name": "合成材料制造",
+      "broad_class": "26",
+      "broad_class_name": "化学原料和化学制品制造业",
+      "section": "C",
+      "section_name": "制造业",
+      "updated_at": "2026-11-18T08:00:00Z"
+    },
+    {
+      "code": "C2661",
+      "name": "专用化学产品制造",
+      "broad_class": "26",
+      "broad_class_name": "化学原料和化学制品制造业",
+      "section": "C",
+      "section_name": "制造业",
+      "updated_at": "2026-11-18T08:00:00Z"
+    },
+    {
+      "code": "I6510",
+      "name": "软件开发",
+      "broad_class": "65",
+      "broad_class_name": "软件和信息技术服务业",
+      "section": "I",
+      "section_name": "信息传输、软件和信息技术服务业",
+      "updated_at": "2026-11-18T08:00:00Z"
+    },
+    {
+      "code": "I6530",
+      "name": "信息技术咨询服务",
+      "broad_class": "65",
+      "broad_class_name": "软件和信息技术服务业",
+      "section": "I",
+      "section_name": "信息传输、软件和信息技术服务业",
+      "updated_at": "2026-11-18T08:00:00Z"
+    },
+    {
+      "code": "L7210",
+      "name": "企业管理服务",
+      "broad_class": "72",
+      "broad_class_name": "商务服务业",
+      "section": "L",
+      "section_name": "租赁和商务服务业",
+      "updated_at": "2026-11-18T08:00:00Z"
+    }
+  ]
+}

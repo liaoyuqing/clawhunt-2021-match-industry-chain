@@ -1,0 +1,25 @@
+# pytest log
+# command: python -m pytest -v
+# directory: the repository root (SQLite offline mode, no DATABASE_URL set)
+# date: 2026-12-01
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-8.3.4, pluggy-1.7.0
+rootdir: E:\AI接单\Clawhunt\delivery\work\2021\repo
+configfile: pytest.ini
+testpaths: tests
+plugins: cov-6.0.0, html-4.2.0, metadata-3.1.1, playwright-0.10.0, anyio-4.15.1, hydra-core-1.3.2, typeguard-4.5.2
+collected 57 items
+
+tests\test_ac1_rule_levels.py .......                                    [ 12%]
+tests\test_ac2_chain_direction.py ........                               [ 26%]
+tests\test_ac3_csv_import_errors.py .......                              [ 38%]
+tests\test_ac4_missing_industry.py .......                               [ 50%]
+tests\test_api_surface.py ......                                         [ 61%]
+tests\test_chain_relation_model.py ......                                [ 71%]
+tests\test_evidence_contract.py .......                                  [ 84%]
+tests\test_importer_cli.py ....                                          [ 91%]
+tests\test_postgres_schema.py sssss                                      [100%]
+
+======================== 52 passed, 5 skipped in 1.60s ========================
+
+EXIT_CODE=0
